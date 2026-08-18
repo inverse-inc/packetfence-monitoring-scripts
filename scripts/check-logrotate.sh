@@ -40,7 +40,7 @@ fi
 
 pfversion
 base_url="https://raw.githubusercontent.com/inverse-inc/packetfence/maintenance/$MAINTENANCE_VERSION"
-latest=$(timeout 5 curl -s -L $base_url/packetfence.logrotate)
+latest=$(timeout 5 curl -f -s -L $base_url/packetfence.logrotate)
 if [ $? -ne 0 ]; then
   echo "Failed to reach $base_url to fetch latest logrotate file."
   exit 0
